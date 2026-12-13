@@ -6,11 +6,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repository is **scaffolded** (Steps 1–3 of the architecture proposal complete) and ready for feature work. Three things live here:
 
-1. **`README.MD`** (root) — Not user-facing documentation. It is a **project brief / system prompt** that defines the product: a private, family-only Vietnamese genealogy web app for the Phan family of Cẩm Nê (Đà Nẵng), with imperial-Vietnamese / Indochine aesthetics. Treat it as the spec to satisfy.
+1. **`docs/product-brief.md`** — Not user-facing documentation (the root `README.md` is). It is a **project brief / system prompt** that defines the product: a private, family-only Vietnamese genealogy web app for the Phan family of Cẩm Nê (Đà Nẵng), with imperial-Vietnamese / Indochine aesthetics. Treat it as the spec to satisfy.
 
 2. **`docs/architecture-proposal.md`** — The 11-section design document (Vision, Architecture, Tech Stack, Database, Kinship Engine, UI/UX System, Tree Visualization, Repo Structure, Security, Roadmap, Future Enhancements). User has approved sections 1–11. When making architectural decisions, this is the source of truth; cite section numbers when referencing it.
 
-3. **`reference_source/giapha-os/`** — A **read-only reference implementation** of a similar Vietnamese family-tree app. Don't modify files inside it unless explicitly asked.
+3. **`reference_source/giapha-os/`** — A **read-only reference implementation** of a similar Vietnamese family-tree app ([homielab/giapha-os](https://github.com/homielab/giapha-os), MIT). Not tracked in this repo: clone it there locally if needed. Don't modify files inside it unless explicitly asked.
 
 The new app's name is **Phan Tộc** (codename `phantoc`, subtitle *Gia Phả Họ Phan*). The reference app's name is **giapha-os**. Don't conflate them.
 
@@ -155,12 +155,12 @@ Required env vars (copy `.env.example` → `.env.local`): `NEXT_PUBLIC_SUPABASE_
 
 ## Designing phantoc
 
-When the user asks for the design proposal, the deliverable is documentation/architecture (Mermaid diagrams, schemas, pseudo-code, file trees) that satisfies the sections enumerated in `README.MD`. Don't generate generic SaaS boilerplate — `README.MD` explicitly forbids it. Lean on giapha-os for what already works (Next.js App Router + Supabase + D3 + Tailwind + Bun, the kinship LCA algorithm, the persons/relationships split with `is_in_law` and `birth_order`) and propose changes only where the brief demands more (museum-grade aesthetics, tree visualization modes beyond Tree+Mindmap, branch/lineage management, RBAC nuances).
+When the user asks for the design proposal, the deliverable is documentation/architecture (Mermaid diagrams, schemas, pseudo-code, file trees) that satisfies the sections enumerated in `docs/product-brief.md`. Don't generate generic SaaS boilerplate — the brief explicitly forbids it. Lean on giapha-os for what already works (Next.js App Router + Supabase + D3 + Tailwind + Bun, the kinship LCA algorithm, the persons/relationships split with `is_in_law` and `birth_order`) and propose changes only where the brief demands more (museum-grade aesthetics, tree visualization modes beyond Tree+Mindmap, branch/lineage management, RBAC nuances).
 
 ## Things to avoid
 
 - Don't `cd reference_source/giapha-os && git ...` — it's a separate git repo; commits there don't belong to this project.
-- Don't treat `README.MD` as documentation to extend or trim — it is the input brief.
+- Don't treat `docs/product-brief.md` as documentation to extend or trim — it is the input brief.
 - Don't translate Vietnamese routes (`/cay`, `/danh-xung`, `/bang-dieu-khien`, etc.) to English — the URL is part of the product. SEO is in Vietnamese intentionally.
 - Don't add a second migration to "patch" the schema in early development — until the family is using the app, prefer editing `20260509120000_phantoc_init.sql` directly. Forward-only migrations start once the schema is in production.
 - Don't initialize shadcn/ui (`bunx shadcn init`) blindly — Radix peer deps are already in `package.json`; add components on demand with `bunx shadcn@latest add <component>` when first needed. There is no `components.json` yet, and that's intentional.

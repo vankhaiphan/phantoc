@@ -50,3 +50,5 @@ supabase/.branches/
 supabase/.temp/
 
 reference_source/
+# local reference implementation (homielab/giapha-os), not tracked
+reference_source/
